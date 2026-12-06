@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Target = (Join-Path $PSScriptRoot 'publish'),
     [string]$Subject = 'CN=SangMoL, O=Cloudmore Studio, C=CN'
 )

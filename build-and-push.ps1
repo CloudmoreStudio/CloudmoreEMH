@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Part = 'patch',
     [switch]$SkipPush,
     [string]$Token = $env:GITHUB_TOKEN
@@ -55,13 +55,7 @@ if ($changes -gt 0) {
 }
 
 if (-not $SkipPush) {
-    if ([string]::IsNullOrWhiteSpace($Token)) {
-        Write-Host 'Built successfully. GitHub token not set; skipping push.'
-        Write-Host 'Set GITHUB_TOKEN and run: .\push-to-github.ps1'
-    }
-    else {
-        powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'push-to-github.ps1') -Token $Token -Message "release: v$version"
-    }
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'push-to-github.ps1') -Message "release: v$version"
 }
 
 Write-Host "Done: $out"

@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Token = $env:GITHUB_TOKEN,
     [string]$Org = 'CloudmoreStudio',
     [string]$Repository = 'CloudmoreEMH',
@@ -10,8 +10,47 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
 
-if ([string]::IsNullOrWhiteSpace($Token)) {
-    throw 'Need a GitHub token. Set $env:GITHUB_TOKEN or pass -Token. The token needs Contents: write and permission to create repositories in the organization.'
+if ([string]::IsNullOrWhiteSpace($env:HTTPS_PROXY)) {
+    $proxy = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue).ProxyServer
+    if (-not [string]::IsNullOrWhiteSpace($proxy)) {
+        if ($proxy -notmatch '^[a-zA-Z]+://') { $proxy = "http://$proxy" }
+        $env:HTTPS_PROXY = $proxy
+        $env:HTTP_PROXY = $proxy
+    }
+}
+
+$ghPath = 'C:\Program Files\GitHub CLI\gh.exe'
+$useGhCli = [string]::IsNullOrWhiteSpace($Token)
+if ($useGhCli -and -not (Test-Path $ghPath)) {
+    throw 'Need GitHub auth. Install GitHub CLI and run gh auth login, or set $env:GITHUB_TOKEN.'
+}
+
+if ($useGhCli) {
+    $exists = $true
+    & $ghPath repo view "$Org/$Repository" --json name *> $null
+    if ($LASTEXITCODE -ne 0) { $exists = $false }
+    if (-not $exists) {
+        $visibility = if ($Public) { '--public' } else { '--private' }
+        & $ghPath repo create "$Org/$Repository" $visibility --description 'CloudmoreEMH exam mistake helper'
+        if ($LASTEXITCODE -ne 0) { throw 'gh repo create failed.' }
+    }
+    if (-not (Test-Path (Join-Path $root '.git'))) { git init -b main | Out-Null }
+    git config user.name 'SangMoL'
+    git config user.email 'sangmol@users.noreply.github.com'
+    git add -A
+    $changes = (git status --porcelain | Measure-Object).Count
+    if ($changes -gt 0) {
+        if ([string]::IsNullOrWhiteSpace($Message)) {
+            $version = (Get-Content (Join-Path $root 'build-version.txt') -Raw).Trim()
+            $Message = "release: v$version"
+        }
+        git commit -m $Message | Out-Host
+    }
+    git remote remove origin 2>$null
+    git remote add origin "https://github.com/$Org/$Repository.git"
+    git push origin HEAD:main
+    Write-Host "Pushed to https://github.com/$Org/$Repository"
+    return
 }
 
 $headers = @{
@@ -36,14 +75,14 @@ catch {
 }
 
 if (-not $exists) {
-    Write-Host "Creating repository $Org/$Repository ..."
-    $body = @{
+    $bodyObject = @{
         name        = $Repository
         private     = (-not $Public)
-        description = '云墨研题 CloudmoreEMH · 错题整理、费曼复习与快速组卷'
+        description = 'CloudmoreEMH exam mistake helper'
         has_issues  = $true
         has_wiki    = $false
-    } | ConvertTo-Json
+    }
+    $body = $bodyObject | ConvertTo-Json
     Invoke-RestMethod -Uri "https://api.github.com/orgs/$Org/repos" -Headers $headers -Method Post `
         -ContentType 'application/json' -Body $body | Out-Null
 }
@@ -54,13 +93,10 @@ if (-not (Test-Path (Join-Path $root '.git'))) {
 git config user.name 'SangMoL'
 git config user.email 'sangmol@users.noreply.github.com'
 git add -A
-
 $changes = (git status --porcelain | Measure-Object).Count
 if ($changes -gt 0) {
     if ([string]::IsNullOrWhiteSpace($Message)) {
-        $version = if (Test-Path (Join-Path $root 'build-version.txt')) {
-            (Get-Content (Join-Path $root 'build-version.txt') -Raw).Trim()
-        } else { 'update' }
+        $version = (Get-Content (Join-Path $root 'build-version.txt') -Raw).Trim()
         $Message = "release: v$version"
     }
     git commit -m $Message | Out-Host
@@ -68,8 +104,6 @@ if ($changes -gt 0) {
 
 git remote remove origin 2>$null
 git remote add origin "https://github.com/$Org/$Repository.git"
-
 $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$Token"))
 git -c "http.extraheader=Authorization: Basic $basic" push "https://github.com/$Org/$Repository.git" HEAD:main
-
 Write-Host "Pushed to https://github.com/$Org/$Repository"

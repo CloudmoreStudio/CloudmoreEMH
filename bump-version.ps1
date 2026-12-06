@@ -1,4 +1,4 @@
-param(
+﻿param(
     [ValidateSet('patch', 'minor', 'major')]
     [string]$Part = 'patch'
 )
