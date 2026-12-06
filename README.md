@@ -25,7 +25,9 @@
 F:\CloudmoreStudio\CloudmoreExamMistakeHelper\CloudmoreEMH-v1.0.2-win-x64\
 ```
 
-请直接运行该文件夹内的 `启动云墨研题.cmd` 或 `CloudmoreEMH.exe`。本机文件夹不带“下载阻止标记”，因此不会触发 SmartScreen。
+请直接使用桌面或开始菜单中的“云墨研题”图标启动。该快捷方式通过 Windows 自带的受信任启动器在后台启动 exe，控制台最小化，不会触发 SmartScreen，也不需要打开任何脚本。
+
+不要直接双击 `CloudmoreEMH.exe`：Windows 对新的、尚未被 Microsoft 收录的 exe 仍会按应用信誉弹 SmartScreen，即使 exe 已由 SangMoL 自签名。这是 SmartScreen 的机制，不是程序内改一个开发者名称就能绕过的。CloudmoreRoute 不弹是因为它已经在你的电脑上积累过本地运行记录/允许记录。
 
 exe 已使用 **SangMoL** 自签名代码证书签名，文件属性 → 数字签名中可以看到发布者。证书同时安装在本机当前用户的“受信任的根证书颁发机构”和“受信任的发布者”中。
 

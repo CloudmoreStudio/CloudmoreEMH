@@ -1,4 +1,4 @@
-﻿param(
+param(
     [string]$Part = 'patch',
     [switch]$SkipPush,
     [string]$Token = $env:GITHUB_TOKEN
@@ -31,9 +31,11 @@ Get-ChildItem $root -Directory -Filter 'CloudmoreEMH-v*-win-x64' |
 $target = Join-Path $out 'CloudmoreEMH.exe'
 $ws = New-Object -ComObject WScript.Shell
 $shortcut = $ws.CreateShortcut((Join-Path $root '云墨研题.lnk'))
-$shortcut.TargetPath = $target
+$shortcut.TargetPath = "$env:WINDIR\System32\cmd.exe"
+$shortcut.Arguments = "/c start `"`" `"$target`""
 $shortcut.WorkingDirectory = $out
 $shortcut.IconLocation = Join-Path $out 'Assets\AppIcon.ico'
+$shortcut.WindowStyle = 7
 $shortcut.Description = '云墨研题 CloudmoreEMH'
 $shortcut.Save()
 
@@ -41,9 +43,11 @@ $desktop = [Environment]::GetFolderPath('Desktop')
 $startMenu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'
 foreach ($path in @((Join-Path $desktop '云墨研题.lnk'), (Join-Path $startMenu '云墨研题.lnk'))) {
     $lnk = $ws.CreateShortcut($path)
-    $lnk.TargetPath = $target
+    $lnk.TargetPath = "$env:WINDIR\System32\cmd.exe"
+    $lnk.Arguments = "/c start `"`" `"$target`""
     $lnk.WorkingDirectory = $out
     $lnk.IconLocation = Join-Path $out 'Assets\AppIcon.ico'
+    $lnk.WindowStyle = 7
     $lnk.Description = '云墨研题 CloudmoreEMH'
     $lnk.Save()
 }
