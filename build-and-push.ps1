@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Part = 'patch',
     [switch]$SkipPush,
     [string]$Token = $env:GITHUB_TOKEN
