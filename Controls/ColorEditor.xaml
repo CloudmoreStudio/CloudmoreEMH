@@ -1,0 +1,47 @@
+<UserControl
+    x:Class="CloudmoreEMH.Controls.ColorEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Spacing="8">
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="PreviewBorder" Width="76" Height="46" CornerRadius="10"
+                    BorderBrush="#22000000" BorderThickness="1" Background="#2F6FE4">
+                <TextBlock x:Name="PreviewText" Text="Aa" FontSize="17" FontWeight="SemiBold"
+                           Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                <TextBlock Text="当前颜色" Style="{StaticResource MetaStyle}" />
+                <TextBlock x:Name="HexText" Text="#2F6FE4" FontSize="16" FontWeight="SemiBold"
+                           FontFamily="Consolas" />
+            </StackPanel>
+        </Grid>
+        <Grid ColumnSpacing="10" RowSpacing="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="40" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <TextBlock Text="R" Foreground="#B42318" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <Slider x:Name="RSlider" Grid.Column="1" Minimum="0" Maximum="255" StepFrequency="1"
+                    ValueChanged="Slider_ValueChanged" />
+            <TextBlock x:Name="RValue" Grid.Column="2" Text="0" HorizontalAlignment="Right" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="1" Text="G" Foreground="#15803D" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <Slider x:Name="GSlider" Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="255" StepFrequency="1"
+                    ValueChanged="Slider_ValueChanged" />
+            <TextBlock x:Name="GValue" Grid.Row="1" Grid.Column="2" Text="0" HorizontalAlignment="Right" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="2" Text="B" Foreground="#2F6FE4" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <Slider x:Name="BSlider" Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="255" StepFrequency="1"
+                    ValueChanged="Slider_ValueChanged" />
+            <TextBlock x:Name="BValue" Grid.Row="2" Grid.Column="2" Text="0" HorizontalAlignment="Right" VerticalAlignment="Center" />
+        </Grid>
+    </StackPanel>
+</UserControl>

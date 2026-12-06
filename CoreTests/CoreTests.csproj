@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Models\AppModels.cs" Link="Models\AppModels.cs" />
+    <Compile Include="..\Services\AppInfo.cs" Link="Services\AppInfo.cs" />
+    <Compile Include="..\Services\StageProgression.cs" Link="Services\StageProgression.cs" />
+    <Compile Include="..\Services\CurriculumCatalog.cs" Link="Services\CurriculumCatalog.cs" />
+    <Compile Include="..\Services\SimilarityService.cs" Link="Services\SimilarityService.cs" />
+    <Compile Include="..\Services\DocxExporter.cs" Link="Services\DocxExporter.cs" />
+    <Compile Include="..\Services\QuoteService.cs" Link="Services\QuoteService.cs" />
+    <Content Include="..\Assets\Data\quotes.json" Link="Assets\Data\quotes.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\Assets\Data\curriculum.json" Link="Assets\Data\curriculum.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\Assets\AppIcon.png" Link="Assets\AppIcon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

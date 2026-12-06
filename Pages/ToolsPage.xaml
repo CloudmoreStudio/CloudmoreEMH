@@ -1,0 +1,109 @@
+<Page
+    x:Class="CloudmoreEMH.Pages.ToolsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource PageBackgroundBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled">
+        <StackPanel Padding="28,20,28,36" Spacing="16">
+            <Grid>
+                <StackPanel Spacing="4">
+                    <TextBlock Text="小工具" Style="{StaticResource PageTitleStyle}" />
+                    <TextBlock Text="先专注二十五分钟，再去解决下一道题。" Style="{StaticResource CaptionStyle}" FontSize="13" />
+                </StackPanel>
+                <Border Style="{StaticResource ChipBorderStyle}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE916;" FontSize="12" Foreground="{StaticResource AppAccentBrush}" />
+                        <TextBlock x:Name="SessionCountText" Text="今日完成 0 个番茄" FontSize="12" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid ColumnSpacing="18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.45*" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardStyle}" Padding="28">
+                    <StackPanel Spacing="18" HorizontalAlignment="Center">
+                        <StackPanel Spacing="4" HorizontalAlignment="Center">
+                            <TextBlock x:Name="PhaseText" Text="专注时间" FontSize="20" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" />
+                            <TextBlock x:Name="PhaseHintText" Text="把手机放远一点，只做眼前这件事。" Style="{StaticResource CaptionStyle}"
+                                       HorizontalAlignment="Center" />
+                        </StackPanel>
+
+                        <Grid Width="286" Height="286">
+                            <ProgressRing x:Name="TimerRing" Width="286" Height="286" IsIndeterminate="False"
+                                          Minimum="0" Maximum="100" Value="100"
+                                          Foreground="{StaticResource AppAccentBrush}" Background="{StaticResource HairlineBrush}" />
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="3">
+                                <TextBlock x:Name="TimeText" Text="25:00" FontSize="64" FontWeight="Bold"
+                                           Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" />
+                                <TextBlock x:Name="RoundText" Text="第 1 个专注段" Style="{StaticResource MetaStyle}"
+                                           HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+                            <Button x:Name="StartPauseButton" Content="开始专注" Click="StartPause_Click"
+                                    Style="{StaticResource AccentButtonStyle}" MinWidth="126" />
+                            <Button Content="重置" Click="Reset_Click" Style="{StaticResource QuietButtonStyle}" />
+                            <Button Content="跳过" Click="Skip_Click" Style="{StaticResource QuietButtonStyle}" />
+                        </StackPanel>
+                        <TextBlock x:Name="TimerStatusText" Text="准备好后，点击开始。" HorizontalAlignment="Center"
+                                   Style="{StaticResource CaptionStyle}" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Column="1" Spacing="16">
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="时长设置" Style="{StaticResource SectionTitleStyle}" />
+                            <Grid ColumnSpacing="10" RowSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition />
+                                    <RowDefinition />
+                                </Grid.RowDefinitions>
+                                <NumberBox x:Name="FocusMinutesBox" Header="专注（分钟）" Minimum="1" Maximum="180"
+                                           SpinButtonPlacementMode="Compact" />
+                                <NumberBox x:Name="ShortBreakMinutesBox" Grid.Column="1" Header="短休息（分钟）"
+                                           Minimum="1" Maximum="60" SpinButtonPlacementMode="Compact" />
+                                <NumberBox x:Name="LongBreakMinutesBox" Grid.Row="1" Header="长休息（分钟）"
+                                           Minimum="1" Maximum="120" SpinButtonPlacementMode="Compact" />
+                                <NumberBox x:Name="RoundsBox" Grid.Row="1" Grid.Column="1" Header="几轮后长休息"
+                                           Minimum="1" Maximum="12" SpinButtonPlacementMode="Compact" />
+                            </Grid>
+                            <Button Content="应用时长设置" Click="ApplyDuration_Click" Style="{StaticResource QuietButtonStyle}" />
+                            <TextBlock Text="修改时长后，将从当前阶段的起点重新计时。" Style="{StaticResource MetaStyle}" FontSize="10" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="番茄工作法" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Text="25 分钟专注 + 5 分钟休息。每完成 4 个专注段，给自己一次更长的休息。"
+                                       Style="{StaticResource CaptionStyle}" />
+                            <Border Height="1" Background="{StaticResource HairlineBrush}" />
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock Text="本次运行" Style="{StaticResource MetaStyle}" />
+                                    <TextBlock x:Name="SessionDetailText" Text="尚未开始" FontSize="13" FontWeight="SemiBold" />
+                                </StackPanel>
+                                <StackPanel HorizontalAlignment="Right">
+                                    <TextBlock Text="专注总时长" Style="{StaticResource MetaStyle}" HorizontalAlignment="Right" />
+                                    <TextBlock x:Name="FocusTotalText" Text="0 分钟" FontSize="13" FontWeight="SemiBold"
+                                               HorizontalAlignment="Right" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,139 @@
+<Page
+    x:Class="CloudmoreEMH.Pages.QuestionDetailPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource PageBackgroundBrush}">
+    <Grid Padding="28,18,28,24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid>
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <Button Click="Back_Click" Style="{StaticResource IconButtonStyle}" ToolTipService.ToolTip="返回">
+                    <FontIcon Glyph="&#xE72B;" FontSize="16" />
+                </Button>
+                <TextBlock Text="题目详情" Style="{StaticResource PageTitleStyle}" FontSize="24" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button x:Name="FavoriteButton" Click="Favorite_Click" Style="{StaticResource QuietButtonStyle}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon x:Name="FavoriteIcon" Glyph="&#xE734;" FontSize="13" Foreground="#D97706" />
+                        <TextBlock x:Name="FavoriteText" Text="收藏" FontSize="12" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="PaperButton" Content="加入组卷" Click="Paper_Click" Style="{StaticResource QuietButtonStyle}" />
+                <Button x:Name="ReviewButton" Content="开始复习" Click="Review_Click" Style="{StaticResource AccentButtonStyle}" />
+                <Button Click="Delete_Click" Style="{StaticResource DangerButtonStyle}" ToolTipService.ToolTip="删除这道题">
+                    <FontIcon Glyph="&#xE74D;" FontSize="13" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Border x:Name="MissingPanel" Style="{StaticResource CardStyle}" VerticalAlignment="Center"
+                    HorizontalAlignment="Center" MinWidth="420" Visibility="Collapsed">
+                <StackPanel Spacing="10" HorizontalAlignment="Center">
+                    <TextBlock Text="找不到这道题" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="题目可能已经被删除，返回题目库看看吧。" Style="{StaticResource CaptionStyle}" />
+                    <Button Content="返回题目库" Click="Back_Click" Style="{StaticResource AccentButtonStyle}"
+                            HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <ScrollViewer x:Name="DetailScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled">
+                <Grid ColumnSpacing="18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.7*" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="16">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel Spacing="14">
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border x:Name="SubjectChip" CornerRadius="8" Padding="10,4">
+                                            <TextBlock x:Name="SubjectText" Text="科目" FontSize="12" FontWeight="SemiBold" />
+                                        </Border>
+                                        <Border Style="{StaticResource ChipBorderStyle}">
+                                            <TextBlock x:Name="TypeText" Text="题型" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock x:Name="CreatedText" Text="" HorizontalAlignment="Right" Style="{StaticResource MetaStyle}"
+                                               VerticalAlignment="Center" />
+                                </Grid>
+                                <TextBlock x:Name="ContentText" Text="" FontSize="19" FontWeight="SemiBold"
+                                           TextWrapping="Wrap" IsTextSelectionEnabled="True" LineHeight="30" />
+                                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                                    <StackPanel x:Name="ImagePanel" Orientation="Horizontal" Spacing="10" />
+                                </ScrollViewer>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel Spacing="10">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="答案" Style="{StaticResource SectionTitleStyle}" />
+                                    <Border Background="{StaticResource SuccessSoftBrush}" CornerRadius="8" Padding="8,2"
+                                            VerticalAlignment="Center">
+                                        <TextBlock Text="标准答案" FontSize="10" Foreground="{StaticResource SuccessBrush}" />
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock x:Name="AnswerText" Text="" FontSize="15" TextWrapping="Wrap"
+                                           IsTextSelectionEnabled="True" LineHeight="25" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border x:Name="ExplanationCard" Style="{StaticResource CardStyle}">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="解析" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock x:Name="ExplanationText" Text="" FontSize="14" TextWrapping="Wrap"
+                                           IsTextSelectionEnabled="True" LineHeight="24"
+                                           Foreground="{StaticResource MutedBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Spacing="16">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="题目信息" Style="{StaticResource SectionTitleStyle}" />
+                                <StackPanel x:Name="MetaPanel" Spacing="0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="复习状态" Style="{StaticResource SectionTitleStyle}" />
+                                <Grid>
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="复习次数" Style="{StaticResource MetaStyle}" />
+                                        <TextBlock x:Name="ReviewCountText" Text="0 次" FontSize="22" FontWeight="Bold" />
+                                    </StackPanel>
+                                    <StackPanel HorizontalAlignment="Right" Spacing="2">
+                                        <TextBlock Text="自我评分" Style="{StaticResource MetaStyle}" HorizontalAlignment="Right" />
+                                        <TextBlock x:Name="RatingText" Text="尚未评分" FontSize="14" FontWeight="SemiBold"
+                                                   Foreground="#D97706" HorizontalAlignment="Right" />
+                                    </StackPanel>
+                                </Grid>
+                                <Border Height="1" Background="{StaticResource HairlineBrush}" />
+                                <TextBlock x:Name="NextReviewText" Text="" Style="{StaticResource CaptionStyle}" />
+                                <TextBlock x:Name="AccuracyText" Text="" Style="{StaticResource CaptionStyle}" />
+                                <TextBlock x:Name="ReviewHintText" Text="" Style="{StaticResource MetaStyle}" FontSize="10" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="{StaticResource AppAccentSoftBrush}" CornerRadius="14" Padding="16">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="费曼学习法" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{StaticResource AppAccentBrush}" />
+                                <TextBlock Text="看懂答案不算真正掌握。合上答案，用自己的话复述一遍，再对照检查。"
+                                           Style="{StaticResource CaptionStyle}" FontSize="11" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>

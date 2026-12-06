@@ -1,0 +1,209 @@
+<Page
+    x:Class="CloudmoreEMH.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+    Background="{StaticResource PageBackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled">
+        <StackPanel Padding="28,20,28,36" Spacing="18" MaxWidth="1500" HorizontalAlignment="Stretch">
+            <Grid>
+                <StackPanel Spacing="4">
+                    <TextBlock x:Name="GreetingText" Text="你好，今天也要稳稳向前。" Style="{StaticResource PageTitleStyle}" />
+                    <TextBlock x:Name="DateText" Text="" Style="{StaticResource CaptionStyle}" FontSize="13" />
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="0">
+                    <TextBlock x:Name="TimeText" Text="00:00:00" FontSize="30" FontWeight="SemiBold"
+                               Foreground="{StaticResource InkBrush}" HorizontalAlignment="Right" />
+                    <TextBlock x:Name="WeekText" Text="" Style="{StaticResource MetaStyle}" HorizontalAlignment="Right" />
+                </StackPanel>
+            </Grid>
+
+            <Border CornerRadius="20" Padding="28,24" MinHeight="220" BorderThickness="1" BorderBrush="#1EFFFFFF">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#0C2038" Offset="0" />
+                        <GradientStop Color="#123B55" Offset="0.55" />
+                        <GradientStop Color="#155E75" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid ColumnSpacing="28">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.6*" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="12" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Border Background="#24FFFFFF" CornerRadius="20" Padding="10,4">
+                                <TextBlock x:Name="HeroVersionText" Text="云墨研题 · v1.0.0" FontSize="11"
+                                           Foreground="#D8E6F4" />
+                            </Border>
+                            <Border Background="#1FFFFFFF" CornerRadius="20" Padding="10,4">
+                                <TextBlock x:Name="QuoteCountText" Text="内置 1210 句励志语" FontSize="11" Foreground="#D8E6F4" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="今日一句" FontSize="12" Foreground="#9FC3D8" CharacterSpacing="80" />
+                        <TextBlock x:Name="QuoteText" Text="慢慢来，比较快；坚持下去，你会看见答案。"
+                                   FontSize="24" FontWeight="SemiBold" Foreground="White" TextWrapping="Wrap"
+                                   LineHeight="36" MaxWidth="860" HorizontalAlignment="Left" />
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4,0,0">
+                            <Button Content="换一句" Click="QuoteNext_Click" Background="#22FFFFFF"
+                                    Foreground="White" BorderBrush="#35FFFFFF" BorderThickness="1" Padding="14,7"
+                                    CornerRadius="8" />
+                            <Button Content="进入题目库" Click="GoLibrary_Click" Background="#FFFFFF"
+                                    Foreground="#0C2038" Padding="14,7" CornerRadius="8" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="#18FFFFFF" CornerRadius="16" Padding="20" BorderBrush="#22FFFFFF"
+                            BorderThickness="1" VerticalAlignment="Stretch">
+                        <StackPanel VerticalAlignment="Center" Spacing="6">
+                            <TextBlock Text="现在" FontSize="12" Foreground="#9FC3D8" />
+                            <TextBlock x:Name="HeroTimeText" Text="00:00" FontSize="46" FontWeight="Bold"
+                                       Foreground="White" />
+                            <TextBlock x:Name="HeroDateText" Text="" FontSize="14" Foreground="#D8E6F4" TextWrapping="Wrap" />
+                            <Border Height="1" Background="#28FFFFFF" Margin="0,10" />
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock Text="题库总量" FontSize="10" Foreground="#9FC3D8" />
+                                    <TextBlock x:Name="HeroQuestionCountText" Text="0 道" FontSize="20" Foreground="White"
+                                               FontWeight="SemiBold" />
+                                </StackPanel>
+                                <StackPanel HorizontalAlignment="Right">
+                                    <TextBlock Text="今日待复习" FontSize="10" Foreground="#9FC3D8" HorizontalAlignment="Right" />
+                                    <TextBlock x:Name="HeroDueCountText" Text="0 道" FontSize="20" Foreground="#FDE68A"
+                                               FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Grid ColumnSpacing="18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.75*" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Spacing="18">
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel Spacing="14">
+                            <Grid>
+                                <StackPanel Spacing="3">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="费曼复习提醒" Style="{StaticResource SectionTitleStyle}" />
+                                        <Border x:Name="DueBadge" Background="{StaticResource WarningSoftBrush}" CornerRadius="12"
+                                                Padding="8,2" VerticalAlignment="Center">
+                                            <TextBlock x:Name="DueBadgeText" Text="0 道到期" FontSize="11" Foreground="{StaticResource WarningBrush}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="用输出检验理解：到期题目会在这里提醒你，点开即可回顾并重新作答。"
+                                               Style="{StaticResource CaptionStyle}" />
+                                </StackPanel>
+                                <Button Content="刷新提醒" Click="RefreshReminders_Click" HorizontalAlignment="Right"
+                                        VerticalAlignment="Top" Style="{StaticResource QuietButtonStyle}" />
+                            </Grid>
+                            <StackPanel x:Name="ReminderList" Spacing="8" />
+                            <Border x:Name="ReminderEmpty" Background="{StaticResource PanelBrush}" CornerRadius="10" Padding="18">
+                                <StackPanel Spacing="4" HorizontalAlignment="Center">
+                                    <TextBlock Text="没有到期的复习任务" FontSize="14" FontWeight="SemiBold"
+                                               HorizontalAlignment="Center" />
+                                    <TextBlock Text="开启「定期复习计划」的题目会按 1、2、4、7、15、30 天自动安排。" FontSize="12"
+                                               Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource SoftCardStyle}">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="题目库" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+                                <TextBlock x:Name="StatQuestionText" Text="0" FontSize="26" FontWeight="Bold"
+                                           Foreground="{StaticResource InkBrush}" />
+                                <TextBlock Text="道错题正在被整理" FontSize="11" Foreground="{StaticResource SubtleBrush}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource SoftCardStyle}">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="待复习" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+                                <TextBlock x:Name="StatDueText" Text="0" FontSize="26" FontWeight="Bold"
+                                           Foreground="{StaticResource WarningBrush}" />
+                                <TextBlock Text="道题等待回顾" FontSize="11" Foreground="{StaticResource SubtleBrush}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource SoftCardStyle}">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="历史组卷" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+                                <TextBlock x:Name="StatPaperText" Text="0" FontSize="26" FontWeight="Bold"
+                                           Foreground="{StaticResource InkBrush}" />
+                                <TextBlock Text="份试卷已保存" FontSize="11" Foreground="{StaticResource SubtleBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Spacing="18">
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel Spacing="12">
+                            <Grid>
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="倒数日" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Text="把重要的日子放在眼前。" Style="{StaticResource CaptionStyle}" />
+                                </StackPanel>
+                                <Button Click="AddCountdown_Click" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                        Style="{StaticResource IconButtonStyle}" ToolTipService.ToolTip="添加倒数日">
+                                    <FontIcon Glyph="&#xE710;" FontSize="16" />
+                                </Button>
+                            </Grid>
+                            <StackPanel x:Name="CountdownList" Spacing="8" />
+                            <Border x:Name="CountdownEmpty" Background="{StaticResource PanelBrush}" CornerRadius="10" Padding="16">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="还没有倒数日" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                    <TextBlock Text="点右上角的 + 添加考试、假期或目标日期。" FontSize="11"
+                                               Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"
+                                               HorizontalAlignment="Center" TextAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="快捷入口" Style="{StaticResource SectionTitleStyle}" />
+                            <Button Click="GoImport_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                    Style="{StaticResource QuietButtonStyle}" Padding="12,10">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE710;" FontSize="15" />
+                                    <TextBlock Text="导入一道新题" />
+                                </StackPanel>
+                            </Button>
+                            <Button Click="GoPaper_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                    Style="{StaticResource QuietButtonStyle}" Padding="12,10">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE8F1;" FontSize="15" />
+                                    <TextBlock Text="快速组一份试卷" />
+                                </StackPanel>
+                            </Button>
+                            <Button Click="GoTools_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                    Style="{StaticResource QuietButtonStyle}" Padding="12,10">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="&#xE916;" FontSize="15" />
+                                    <TextBlock Text="开始一个番茄钟" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock x:Name="FooterText" Text="云墨研题 · 本地离线学习工具 · 数据仅保存在你的电脑上"
+                       Style="{StaticResource MetaStyle}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>
