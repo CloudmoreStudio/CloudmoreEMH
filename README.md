@@ -6,6 +6,17 @@
 
 当前版本：**v1.0.2**
 
+## GitHub
+
+- 组织仓库：<https://github.com/CloudmoreStudio/CloudmoreEMH>（Private）
+- 本机已配置 GitHub CLI（账号 `shumouya`）、代理和 `origin` 远程。
+- 已启用 `.githooks/post-commit`：每次本地提交后自动推送到 `origin/main`。
+- 一键构建、签名、生成固定成品文件夹并提交推送：`build-and-push.ps1`。
+
+```powershell
+.\build-and-push.ps1 -Part patch
+```
+
 ## 交付形式与 SmartScreen
 
 从 v1.0.2 起成品固定输出为文件夹，例如：

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Auto-push every commit to the configured GitHub origin.
+cd "$(git rev-parse --show-toplevel)" 2>/dev/null || exit 0
+if git remote get-url origin >/dev/null 2>&1; then
+    git push origin HEAD:main >/dev/null 2>&1 || true
+fi
